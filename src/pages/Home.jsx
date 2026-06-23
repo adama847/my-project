@@ -363,7 +363,7 @@ export default function Home() {
             </section>
 
             {/* BRACELETS */}
-            <section className="px-8 py-20">
+            <section className="px-4 py-20">
 
                 <h3 className="text-3xl font-bold text-center text-[#000000] mb-5">
                     Fétiche & Bracelet
@@ -371,7 +371,7 @@ export default function Home() {
 
                 <div className="w-16 h-0.5 bg-[#D4AF37] mx-auto mb-8" />
 
-                <div className="grid grid-cols-2 justify-center md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div className="grid grid-cols-2 justify-center md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                     {currentbracelets.map((product) => (
 
@@ -387,17 +387,17 @@ export default function Home() {
                                     muted
                                     loop
                                     playsInline
-                                    className="rounded-xl w-full h-44 md:h-80 object-cover"
+                                    className="rounded-xl w-full h-44 md:h-70 object-cover"
                                 />
                             ) : (
                                 <img
                                     src={product.image_url}
                                     alt={product.name}
-                                    className="rounded-xl w-full h-44 md:h-80 object-cover"
+                                    className="rounded-xl w-full h-44 md:h-70 object-cover"
                                 />
                             )}
 
-                            <div className="p-5">
+                            <div className="p-3">
 
                                 <h4 className="text-xl font-bold text-black truncate">
                                     {product.name}
@@ -479,7 +479,7 @@ export default function Home() {
             </section>
 
             {/* BEST SELLERS */}
-            <section className="px-8 py-20">
+            <section className="px-4 py-10">
 
                 <h3 className="text-3xl font-bold text-center text-[#D4AF37] mb-5">
                     Nos Best Sellers
@@ -487,7 +487,7 @@ export default function Home() {
 
                 <div className="w-16 h-0.5 bg-[#D4AF37] mx-auto mb-8" />
 
-                <div className="grid grid-cols-2 justify-center md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div className="grid grid-cols-2 justify-center md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                     {currentBestSellers.map((product) => (
 
@@ -503,17 +503,17 @@ export default function Home() {
                                     muted
                                     loop
                                     playsInline
-                                    className="rounded-xl w-full h-44 md:h-80 object-cover"
+                                    className="rounded-xl w-full h-44 md:h-70 object-cover"
                                 />
                             ) : (
                                 <img
                                     src={product.image_url}
                                     alt={product.name}
-                                    className="rounded-xl w-full h-44 md:h-80 object-cover"
+                                    className="rounded-xl w-full h-44 md:h-70 object-cover"
                                 />
                             )}
 
-                            <div className="p-5">
+                            <div className="p-3">
 
                                 <h4 className="text-xl font-bold text-black truncate">
                                     {product.name}
@@ -525,7 +525,7 @@ export default function Home() {
 
                                 <button
                                     onClick={() => handleWhatsApp(product)}
-                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
+                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 px-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
                                 >
                                     <FaWhatsapp />
                                     Commander
@@ -544,7 +544,7 @@ export default function Home() {
 
                         <Link
                             to="/produits-bracelet"
-                            className="bg-[#D4AF37] hover:bg-black hover:text-[#D4AF37] text-black px-6 py-2 rounded-full font-semibold"
+                            className="bg-[#D4AF37] hover:bg-black hover:text-[#D4AF37] text-black px-8 py-2 rounded-full font-semibold"
                         >
                             Voir plus
                         </Link>
@@ -598,7 +598,7 @@ export default function Home() {
 </section>
 
             {/* PERRUQUES */}
-            <section className="px-8 py-20">
+            <section className="px-4 py-20">
 
                 <h3 className="text-3xl font-bold text-center text-[#000000] mb-5">
                     Perruques Premium
@@ -606,7 +606,7 @@ export default function Home() {
 
                 <div className="w-16 h-0.5 bg-[#D4AF37] mx-auto mb-8" />
 
-                <div className="grid grid-cols-2 justify-center md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div className="grid grid-cols-2 justify-center md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                     {currentPerruques.map((product) => (
 
@@ -622,17 +622,17 @@ export default function Home() {
                                     muted
                                     loop
                                     playsInline
-                                    className="rounded-xl w-full h-44 md:h-80 object-cover"
+                                    className="rounded-xl w-full h-44 md:h-70 object-cover"
                                 />
                             ) : (
                                 <img
                                     src={product.image_url}
                                     alt={product.name}
-                                    className="rounded-xl w-full h-44 md:h-80 object-cover"
+                                    className="rounded-xl w-full h-44 md:h-70 object-cover"
                                 />
                             )}
 
-                            <div className="p-5">
+                            <div className="p-3">
 
                                 <h4 className="text-xl font-bold text-black truncate">
                                     {product.name}
