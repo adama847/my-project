@@ -5,7 +5,7 @@ import ProduitsBracelet from './pages/ProduitsBracelet';
 import { Routes, Route, Navigate } from "react-router-dom";
 import ProduitsPerruque from './pages/ProduitsPerruque';
 import ProduitsMontre from './pages/ProduitsMontre';
-
+import ProductDetails from "./pages/ProductDetails";
 function App() {
   // 2. Création de l'état de chargement
   const [loading, setLoading] = useState(true);
@@ -48,17 +48,16 @@ function App() {
 
 
   // 5. Affichage normal du site après 3 secondes
-  return (
-    <>
-      <Routes>
+ return (
+    <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/produits-bracelet" element={<ProduitsBracelet />} />
         <Route path="/produits-perruque" element={<ProduitsPerruque />} />
         <Route path="/produits-montre" element={<ProduitsMontre />} />
-      </Routes>
-    </>
-  )
+        <Route path="/products/:id" element={<ProductDetails />} />
+    </Routes>
+);
 }
 
 export default App

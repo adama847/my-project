@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import img from "../assets/img/Evahh.jpeg";
 
 export default function Home() {
-    const phoneNumber = "221786632036";
+    const phoneNumber = "221774186116";
 
     const [bracelets, setBracelets] = useState([]);
     const [bestSellers, setBestSellers] = useState([]);
@@ -177,13 +177,18 @@ export default function Home() {
     }, []);
 
     const handleWhatsApp = (product) => {
-        const message = `Bonjour, je veux commander ${product.name} à ${product.price} FCFA. Voici le produit ${product.image_url}`;
+        const siteUrl ="https://evaahs.vercel.app/"
+    const productUrl = `${siteUrl}/products/${product.id}`;
 
-        window.open(
-            `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
-            "_blank"
-        );
-    };
+    const message = `Bonjour, je veux commander ${product.name} à ${product.price} FCFA.
+
+Voir le produit : ${productUrl}`;
+
+    window.open(
+        `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
+};
 
     if (loading)
         return (
