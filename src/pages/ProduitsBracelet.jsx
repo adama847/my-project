@@ -64,7 +64,12 @@ export default function ProduitsBracelet() {
 
     const handleWhatsApp = (product) => {
         const phoneNumber = "221786632036";
-        const message = `Bonjour, je veux commander ${product.name} (${product.price} FCFA)`;
+        const siteUrl = "https://evaahs.vercel.app/";
+        const productUrl = `${siteUrl}/products/${product.id}`;
+        
+        const message = `Bonjour, je veux commander ${product.name} (${product.price} FCFA)
+        
+Voir le produit : ${productUrl}`;
         window.open(
             `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
                 message
