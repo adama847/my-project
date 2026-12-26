@@ -62,9 +62,13 @@ export default function ProduitsPerruque() {
     }, [perruques, showAll]);
 
     const handleWhatsApp = (product) => {
-        const phoneNumber = "221786632036";
+        const phoneNumber = "221774186116";
+        const SiteUrl = "https://evaahs.vercel.app/";
+        const productUrl = `${SiteUrl}/products/${product.id}`;
 
-        const message = `Bonjour, je souhaite commander la perruque : ${product.name} (${product.price} FCFA)`;
+        const message = `Bonjour, je souhaite commander la perruque : ${product.name} (${product.price} FCFA)
+
+Voir le produit : ${productUrl}`;
 
         window.open(
             `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
