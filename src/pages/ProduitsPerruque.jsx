@@ -68,9 +68,9 @@ export default function ProduitsPerruque() {
     }
 
     const phoneNumber = "221774186116";
-    const SITE_URL = "https://evaahs.vercel.app";
+    const SiteUrl = "https://evaahs.vercel.app";
 
-    const productUrl = `${SITE_URL}/products/${product.id}`;
+    const productUrl = `${SiteUrl}/products/${product.id}`;
 
     const message = `Bonjour, je souhaite commander la perruque : ${product.name} (${product.price} FCFA).
 

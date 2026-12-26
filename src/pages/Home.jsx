@@ -177,8 +177,8 @@ export default function Home() {
     }, []);
 
     const handleWhatsApp = (product) => {
-        const siteUrl ="https://evaahs.vercel.app/"
-    const productUrl = `${siteUrl}/products/${product.id}`;
+        const SiteUrl ="https://evaahs.vercel.app/"
+    const productUrl = `${SiteUrl}/products/${product.id}`;
 
     const message = `Bonjour, je veux commander ${product.name} à ${product.price} FCFA.
 
