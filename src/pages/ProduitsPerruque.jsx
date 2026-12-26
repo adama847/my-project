@@ -62,20 +62,24 @@ export default function ProduitsPerruque() {
     }, [perruques, showAll]);
 
     const handleWhatsApp = (product) => {
-        const phoneNumber = "221774186116";
-        const SiteUrl = "https://evaahs.vercel.app/";
-        const productUrl = `${SiteUrl}/products/${product.id}`;
+    if (!product || !product.id) {
+        console.error("Produit introuvable :", product);
+        return;
+    }
 
-        const message = `Bonjour, je souhaite commander la perruque : ${product.name} (${product.price} FCFA)
+    const phoneNumber = "221774186116";
+    const SITE_URL = "https://ton-site.vercel.app";
+
+    const productUrl = `${SITE_URL}/products/${product.id}`;
+
+    const message = `Bonjour, je souhaite commander la perruque : ${product.name} (${product.price} FCFA).
 
 Voir le produit : ${productUrl}`;
 
-        window.open(
-            `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
-            "_blank"
-        );
-    };
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
+    window.open(whatsappUrl, "_blank");
+};
     if (loading)
         return (
             <div className="flex flex-col items-center justify-center p-20 gap-3">
