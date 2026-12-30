@@ -10,7 +10,7 @@ import CommandeDetails from "./pages/CommandeDetails";
 import Panier from "../src/pages/panier";
 
 import { Routes, Route } from "react-router-dom";
-import { CartProvider } from "./context/CartContext";
+import { CartProvider } from "../src/context/CartContext";
 
 function App() {
     const [loading, setLoading] = useState(true);
