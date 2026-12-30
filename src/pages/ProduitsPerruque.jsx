@@ -1,16 +1,20 @@
+
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { FaWhatsapp } from "react-icons/fa";
 import { IoArrowBackCircle } from "react-icons/io5";
-import { Loader2 } from "lucide-react";
+import { Loader2, ShoppingCart, Plus } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function ProduitsPerruque() {
     const [perruques, setPerruques] = useState([]);
     const [loading, setLoading] = useState(true);
     const [showAll, setShowAll] = useState(false);
 
+    const { addToCart, cartCount } = useCart();
+
     const secureUrl = (url) => {
         if (!url) return "";
+
         const isLocal =
             window.location.hostname === "localhost" ||
             window.location.hostname === "127.0.0.1";
@@ -28,8 +32,12 @@ export default function ProduitsPerruque() {
                 const res = await fetch(
                     `${API_URL}/products?category=perruque`
                 );
-                const data = await res.json();
 
+                if (!res.ok) {
+                    throw new Error(`Erreur HTTP : ${res.status}`);
+                }
+
+                const data = await res.json();
                 setPerruques(data || []);
             } catch (err) {
                 console.error(err);
@@ -61,25 +69,16 @@ export default function ProduitsPerruque() {
         return () => observer.disconnect();
     }, [perruques, showAll]);
 
-    const handleWhatsApp = (product) => {
-    if (!product || !product.id) {
-        console.error("Produit introuvable :", product);
-        return;
-    }
+    /* AJOUT AU PANIER */
+    const handleAddToCart = (product) => {
+        if (!product || !product.id) {
+            console.error("Produit introuvable :", product);
+            return;
+        }
 
-    const phoneNumber = "221774186116";
-    const SiteUrl = "https://evaahs.vercel.app";
+        addToCart(product);
+    };
 
-    const productUrl = `${SiteUrl}/products/${product.id}`;
-
-    const message = `Bonjour, je souhaite commander la perruque : ${product.name} (${product.price} FCFA).
-
-Voir le produit : ${productUrl}`;
-
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-
-    window.open(whatsappUrl, "_blank");
-};
     if (loading)
         return (
             <div className="flex flex-col items-center justify-center p-20 gap-3">
@@ -96,13 +95,35 @@ Voir le produit : ${productUrl}`;
             {/* HEADER */}
             <section className="px-4 md:px-8 py-10">
 
-                <Link
-                    to="/home"
-                    className="flex items-center gap-2 text-black mb-8 hover:text-[#D4AF37] transition"
-                >
-                    <IoArrowBackCircle className="text-3xl" />
-                    <span>Retour</span>
-                </Link>
+                {/* NAVIGATION */}
+                <div className="flex items-center justify-between mb-8">
+
+                    <Link
+                        to="/home"
+                        className="flex items-center gap-2 text-black hover:text-[#D4AF37] transition"
+                    >
+                        <IoArrowBackCircle className="text-3xl" />
+                        <span>Retour</span>
+                    </Link>
+
+                    {/* PANIER */}
+                    <Link
+                        to="/panier"
+                        className="relative flex items-center gap-2 bg-black text-[#D4AF37] px-4 py-3 rounded-xl hover:bg-[#D4AF37] hover:text-black transition"
+                    >
+                        <ShoppingCart size={21} />
+
+                        <span className="font-bold text-sm">
+                            Mon panier
+                        </span>
+
+                        {cartCount > 0 && (
+                            <span className="absolute -top-2 -right-2 bg-[#D4AF37] text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">
+                                {cartCount}
+                            </span>
+                        )}
+                    </Link>
+                </div>
 
                 <h3 className="text-3xl font-bold text-center text-black mb-2">
                     Perruques Premium
@@ -149,12 +170,13 @@ Voir le produit : ${productUrl}`;
                                         {product.price} FCFA
                                     </p>
 
+                                    {/* AJOUT AU PANIER */}
                                     <button
-                                        onClick={() => handleWhatsApp(product)}
+                                        onClick={() => handleAddToCart(product)}
                                         className="mt-3 w-full bg-[#D4AF37] text-black py-2 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition"
                                     >
-                                        <FaWhatsapp />
-                                        Commander
+                                        <Plus size={18} />
+                                        Ajouter au panier
                                     </button>
                                 </div>
                             </div>

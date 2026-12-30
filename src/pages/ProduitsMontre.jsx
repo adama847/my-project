@@ -1,15 +1,19 @@
+
 import React, { useState, useEffect } from "react";
-import { FaWhatsapp } from "react-icons/fa";
 import { IoArrowBackCircle } from "react-icons/io5";
 import { Link } from "react-router-dom";
-import { Loader2 } from "lucide-react";
+import { Loader2, ShoppingCart, Plus } from "lucide-react";
+import { useCart } from "../context/CartContext";
 
 export default function ProduitsMontre() {
     const [bracelets, setBracelets] = useState([]);
     const [loading, setLoading] = useState(true);
 
+    const { addToCart, cartCount } = useCart();
+
     const secureUrl = (url) => {
         if (!url) return "";
+
         const isLocal =
             window.location.hostname === "localhost" ||
             window.location.hostname === "127.0.0.1";
@@ -28,6 +32,10 @@ export default function ProduitsMontre() {
                     `${API_URL}/products?category=bracelet`
                 );
 
+                if (!res.ok) {
+                    throw new Error(`Erreur HTTP : ${res.status}`);
+                }
+
                 const data = await res.json();
                 setBracelets(data || []);
             } catch (err) {
@@ -40,7 +48,7 @@ export default function ProduitsMontre() {
         fetchData();
     }, []);
 
-    // ✅ ANIMATION SAFE (ne cache jamais les images)
+    // ANIMATION SAFE
     useEffect(() => {
         const items = document.querySelectorAll(".reveal-card");
 
@@ -60,20 +68,9 @@ export default function ProduitsMontre() {
         return () => observer.disconnect();
     }, [bracelets]);
 
-    const handleWhatsApp = (product) => {
-        const phoneNumber = "221774186116";
-        const SiteUrl = "https://evaahs.vercel.app/";
-        const productUrl = `${SiteUrl}/products/${product.id}`;
-        const message = `Bonjour, je veux commander ${product.name} à ${product.price} FCFA.
-
-Voir le produit : ${productUrl}`;
-
-        window.open(
-            `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-                message
-            )}`,
-            "_blank"
-        );
+    // AJOUT AU PANIER
+    const handleAddToCart = (product) => {
+        addToCart(product);
     };
 
     if (loading)
@@ -89,7 +86,7 @@ Voir le produit : ${productUrl}`;
     return (
         <div className="min-h-screen bg-[#f0eeee] pb-20">
 
-            {/* STYLE ANIMATION (IMPORTANT) */}
+            {/* STYLE ANIMATION */}
             <style>
                 {`
                 .reveal-card {
@@ -107,13 +104,34 @@ Voir le produit : ${productUrl}`;
 
             <section className="px-4 md:px-8 py-10">
 
-                <Link
-                    to="/home"
-                    className="flex items-center gap-2 text-black mb-6 hover:text-[#D4AF37]"
-                >
-                    <IoArrowBackCircle className="text-3xl" />
-                    Retour
-                </Link>
+                {/* NAVIGATION */}
+                <div className="flex items-center justify-between mb-6">
+
+                    <Link
+                        to="/home"
+                        className="flex items-center gap-2 text-black hover:text-[#D4AF37]"
+                    >
+                        <IoArrowBackCircle className="text-3xl" />
+                        Retour
+                    </Link>
+
+                    {/* PANIER */}
+                    <Link
+                        to="/panier"
+                        className="relative flex items-center gap-2 bg-black text-[#D4AF37] px-4 py-3 rounded-xl hover:bg-[#D4AF37] hover:text-black transition"
+                    >
+                        <ShoppingCart size={21} />
+                        <span className="font-bold text-sm">
+                            Mon panier
+                        </span>
+
+                        {cartCount > 0 && (
+                            <span className="absolute -top-2 -right-2 bg-[#D4AF37] text-black text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">
+                                {cartCount}
+                            </span>
+                        )}
+                    </Link>
+                </div>
 
                 <h3 className="text-3xl font-bold text-center text-black mb-2">
                     Fétiche & Bracelet
@@ -129,6 +147,7 @@ Voir le produit : ${productUrl}`;
                             className="reveal-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100"
                         >
 
+                            {/* IMAGE / VIDEO */}
                             {product.is_video ? (
                                 <video
                                     src={secureUrl(product.image_url)}
@@ -159,18 +178,27 @@ Voir le produit : ${productUrl}`;
                                     {product.price} FCFA
                                 </p>
 
+                                {/* AJOUT AU PANIER */}
                                 <button
-                                    onClick={() => handleWhatsApp(product)}
-                                    className="mt-3 w-full bg-[#D4AF37] text-black py-2 rounded-xl flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37]"
+                                    onClick={() => handleAddToCart(product)}
+                                    className="mt-3 w-full bg-[#D4AF37] text-black py-2 rounded-xl flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition"
                                 >
-                                    <FaWhatsapp />
-                                    Commander
+                                    <Plus size={18} />
+                                    Ajouter au panier
                                 </button>
                             </div>
                         </div>
                     ))}
 
                 </div>
+
+                {/* AUCUN PRODUIT */}
+                {bracelets.length === 0 && (
+                    <p className="text-center text-gray-500 mt-10">
+                        Aucun produit trouvé.
+                    </p>
+                )}
+
             </section>
         </div>
     );

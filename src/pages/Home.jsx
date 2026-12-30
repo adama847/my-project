@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { AiFillTikTok } from "react-icons/ai";
-import { Menu, X, Loader2 } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
+import { Menu, X, Loader2, ShoppingCart } from "lucide-react";
+import { useCart } from "../context/CartContext"; import { FaWhatsapp } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import img from "../assets/img/Evahh.jpeg";
 
@@ -24,7 +24,7 @@ export default function Home() {
     const currentbracelets = bracelets.slice(0, 6);
     const currentBestSellers = bestSellers.slice(0, 6);
     const currentPerruques = perruques.slice(0, 6);
-
+    const { addToCart, cartCount } = useCart();
     const slides = [
         {
             id: 1,
@@ -177,19 +177,19 @@ export default function Home() {
     }, []);
 
     const handleWhatsApp = (product) => {
-        const SiteUrl ="https://evaahs.vercel.app/"
-    const productUrl = `${SiteUrl}/products/${product.id}`;
+        const phoneNumber = "221774186116";
 
-    const message = `Bonjour, je veux commander ${product.name} à ${product.price} FCFA.
+        const productUrl = `${window.location.origin}/products/${product.id}`;
+
+        const message = `Bonjour, je souhaite commander la perruque : ${product.name} (${product.price} FCFA).
 
 Voir le produit : ${productUrl}`;
 
-    window.open(
-        `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
-        "_blank"
-    );
-};
-
+        window.open(
+            `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+            "_blank"
+        );
+    };
     if (loading)
         return (
             <div className="flex flex-col items-center justify-center p-20 gap-3">
@@ -247,6 +247,19 @@ Voir le produit : ${productUrl}`;
                         >
                             Blog
                         </a>
+                        <Link
+                            to="/panier"
+                            className="relative flex items-center justify-center text-white hover:text-[#D4AF37] transition mx-3"
+                            aria-label="Voir mon panier"
+                        >
+                            <ShoppingCart size={25} />
+
+                            {cartCount > 0 && (
+                                <span className="absolute -top-2 -right-3 bg-[#D4AF37] text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                                    {cartCount}
+                                </span>
+                            )}
+                        </Link>
                     </div>
 
                     <button
@@ -257,35 +270,55 @@ Voir le produit : ${productUrl}`;
                     </button>
                 </div>
 
-                {open && (
-                    <div className="md:hidden bg-black px-6 pb-6 space-y-4 text-center">
+                
+{open && (
+    <div className="md:hidden bg-black px-6 pb-6 pt-4 space-y-5 text-center">
 
-                        <a
-                            href="#collection"
-                            className="block hover:text-[#D4AF37] transition"
-                            onClick={() => setOpen(false)}
-                        >
-                            Collection
-                        </a>
+        <a
+            href="#collection"
+            className="block hover:text-[#D4AF37] transition"
+            onClick={() => setOpen(false)}
+        >
+            Collection
+        </a>
 
-                        <a
-                            href="#accessoires"
-                            className="block hover:text-[#D4AF37] transition"
-                            onClick={() => setOpen(false)}
-                        >
-                            Accessoires
-                        </a>
+        <a
+            href="#accessoires"
+            className="block hover:text-[#D4AF37] transition"
+            onClick={() => setOpen(false)}
+        >
+            Accessoires
+        </a>
 
-                        <a
-                            href="#blog"
-                            className="block hover:text-[#D4AF37] transition"
-                            onClick={() => setOpen(false)}
-                        >
-                            Blog
-                        </a>
+        <a
+            href="#blog"
+            className="block hover:text-[#D4AF37] transition"
+            onClick={() => setOpen(false)}
+        >
+            Blog
+        </a>
 
-                    </div>
+        <Link
+            to="/panier"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-center gap-3 text-white hover:text-[#D4AF37] transition"
+        >
+            <span className="relative">
+                <ShoppingCart size={23} />
+
+                {cartCount > 0 && (
+                    <span className="absolute -top-2 -right-3 bg-[#D4AF37] text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                        {cartCount}
+                    </span>
                 )}
+            </span>
+
+            <span>Mon panier</span>
+        </Link>
+
+    </div>
+)}
+
             </nav>
 
             {/* HERO */}
@@ -337,11 +370,10 @@ Voir le produit : ${productUrl}`;
                         <div
                             key={index}
                             onClick={() => setCurrent(index)}
-                            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                                current === index
+                            className={`w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer ${current === index
                                     ? "bg-[#D4AF37] scale-125"
                                     : "bg-white/40"
-                            }`}
+                                }`}
                         />
                     ))}
                 </div>
@@ -380,10 +412,10 @@ Voir le produit : ${productUrl}`;
 
                     {currentbracelets.map((product) => (
 
-                       <div
-    key={product.id}
-    className="bg-[#fffefe] rounded-3xl shadow-xl hover:shadow-[#D4AF37]/40 transition duration-300 reveal card-hover"
->
+                        <div
+                            key={product.id}
+                            className="bg-[#fffefe] rounded-3xl shadow-xl hover:shadow-[#D4AF37]/40 transition duration-300 reveal card-hover"
+                        >
 
                             {product.is_video ? (
                                 <video
@@ -413,11 +445,11 @@ Voir le produit : ${productUrl}`;
                                 </p>
 
                                 <button
-                                    onClick={() => handleWhatsApp(product)}
-                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
+                                    onClick={() => addToCart(product)}
+                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 px-2 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
                                 >
-                                    <FaWhatsapp />
-                                    Commander
+                                    <ShoppingCart size={18} />
+                                    Ajouter au panier
                                 </button>
 
                             </div>
@@ -497,9 +529,9 @@ Voir le produit : ${productUrl}`;
                     {currentBestSellers.map((product) => (
 
                         <div
-    key={product.id}
-    className="bg-[#fffefe] rounded-3xl shadow-xl hover:shadow-[#D4AF37]/40 transition duration-300 reveal card-hover"
->
+                            key={product.id}
+                            className="bg-[#fffefe] rounded-3xl shadow-xl hover:shadow-[#D4AF37]/40 transition duration-300 reveal card-hover"
+                        >
 
                             {product.is_video ? (
                                 <video
@@ -529,11 +561,11 @@ Voir le produit : ${productUrl}`;
                                 </p>
 
                                 <button
-                                    onClick={() => handleWhatsApp(product)}
-                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 px-3 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
+                                    onClick={() => addToCart(product)}
+                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 px-2 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
                                 >
-                                    <FaWhatsapp />
-                                    Commander
+                                    <ShoppingCart size={18} />
+                                    Ajouter au panier
                                 </button>
 
                             </div>
@@ -561,46 +593,46 @@ Voir le produit : ${productUrl}`;
 
             {/* THIRD CAROUSEL */}
             <section
-    className="relative h-[120vh] overflow-hidden"
-    id="blog"
->
+                className="relative h-[120vh] overflow-hidden"
+                id="blog"
+            >
 
-    {slides3[current2].type === "image" ? (
-        <div
-            className="absolute inset-0 w-full h-full bg-black   bg-contain bg-center"
-            style={{
-                backgroundImage: `url(${slides3[current2].src})`,
-                backgroundSize: "contain",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-            }}
-        />
-    ) : (
-        <video
-            src={slides3[current2].src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-        />
-    )}
+                {slides3[current2].type === "image" ? (
+                    <div
+                        className="absolute inset-0 w-full h-full bg-black   bg-contain bg-center"
+                        style={{
+                            backgroundImage: `url(${slides3[current2].src})`,
+                            backgroundSize: "contain",
+                            backgroundPosition: "center",
+                            backgroundRepeat: "no-repeat",
+                        }}
+                    />
+                ) : (
+                    <video
+                        src={slides3[current2].src}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover"
+                    />
+                )}
 
-    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
-    <div className="absolute inset-0 flex flex-col items-center justify-end pb-24 px-6 text-center">
+                <div className="absolute inset-0 flex flex-col items-center justify-end pb-24 px-6 text-center">
 
-        <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-4">
-            {slides3[current2].title}
-        </h2>
+                    <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-4">
+                        {slides3[current2].title}
+                    </h2>
 
-        <p className="text-white/80 text-lg sm:text-xl max-w-xl mb-8">
-            {slides3[current2].text}
-        </p>
+                    <p className="text-white/80 text-lg sm:text-xl max-w-xl mb-8">
+                        {slides3[current2].text}
+                    </p>
 
-    </div>
+                </div>
 
-</section>
+            </section>
 
             {/* PERRUQUES */}
             <section className="px-4 py-20">
@@ -615,10 +647,10 @@ Voir le produit : ${productUrl}`;
 
                     {currentPerruques.map((product) => (
 
-                       <div
-    key={product.id}
-    className="bg-[#fffefe] rounded-3xl shadow-xl hover:shadow-[#D4AF37]/40 transition duration-300 reveal card-hover"
->
+                        <div
+                            key={product.id}
+                            className="bg-[#fffefe] rounded-3xl shadow-xl hover:shadow-[#D4AF37]/40 transition duration-300 reveal card-hover"
+                        >
 
                             {product.is_video ? (
                                 <video
@@ -648,11 +680,11 @@ Voir le produit : ${productUrl}`;
                                 </p>
 
                                 <button
-                                    onClick={() => handleWhatsApp(product)}
-                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
+                                    onClick={() => addToCart(product)}
+                                    className="mt-4 w-full bg-[#D4AF37] text-black py-2 px-2 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-black hover:text-[#D4AF37] transition duration-300"
                                 >
-                                    <FaWhatsapp />
-                                    Commander
+                                    <ShoppingCart size={18} />
+                                    Ajouter au panier
                                 </button>
 
                             </div>
