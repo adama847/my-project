@@ -6,8 +6,8 @@ import ProduitsBracelet from "./pages/ProduitsBracelet";
 import ProduitsPerruque from "./pages/ProduitsPerruque";
 import ProduitsMontre from "./pages/ProduitsMontre";
 import ProductDetails from "./pages/ProductDetails";
-import Panier from "./pages/Panier";
 import CommandeDetails from "./pages/CommandeDetails";
+import Panier from "../src/pages/panier";
 
 import { Routes, Route } from "react-router-dom";
 import { CartProvider } from "./context/CartContext";
